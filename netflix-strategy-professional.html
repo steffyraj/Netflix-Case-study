@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Growth Strategy - Product Case Study</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --netflix-red: #E50914;
+            --netflix-black: #141414;
+            --dark-bg: #0A0A0A;
+            --card-bg: #1A1A1A;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --accent: #FFD700;
+            --success: #46D369;
+            --warning: #FFA500;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            z-index: 9999;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--netflix-red), var(--accent));
+            width: 0%;
+            transition: width 0.2s;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Section */
+        section {
+            padding: 60px 0;
+            position: relative;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1a0000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(50px, 50px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(56px, 8vw, 110px);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero .highlight {
+            color: var(--netflix-red);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+        }
+
+        .hero-stat {
+            border-left: 3px solid var(--netflix-red);
+            padding-left: 15px;
+        }
+
+        .hero-stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Section Header */
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--netflix-red);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .section-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 700px;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(229, 9, 20, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--netflix-red);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .card-content p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .card-content ul {
+            list-style: none;
+        }
+
+        .card-content li {
+            padding: 10px 0 10px 25px;
+            position: relative;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-content li:last-child {
+            border-bottom: none;
+        }
+
+        .card-content li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--netflix-red);
+            font-weight: 700;
+        }
+
+        /* Problem Box */
+        .problem-box {
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.15) 0%, rgba(229, 9, 20, 0.05) 100%);
+            border: 2px solid var(--netflix-red);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .problem-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .problem-text {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Insight Box */
+        .insight-box {
+            background: rgba(255, 215, 0, 0.05);
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .insight-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .insight-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* Persona Card */
+        .persona-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .persona-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .persona-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .persona-age {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .persona-info {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .persona-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--netflix-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .persona-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Stat Card */
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--netflix-red);
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Pricing Card */
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--netflix-red);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--netflix-red);
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, var(--card-bg) 100%);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--netflix-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .pricing-price {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            margin-bottom: 8px;
+        }
+
+        .pricing-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            text-align: left;
+            list-style: none;
+        }
+
+        .pricing-features li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        /* Journey Map */
+        .journey-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .journey-grid {
+            display: grid;
+            grid-template-columns: repeat(9, minmax(180px, 1fr));
+            gap: 15px;
+            min-width: max-content;
+        }
+
+        .journey-stage {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .stage-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--netflix-red);
+            text-align: center;
+        }
+
+        .stage-item {
+            margin-bottom: 12px;
+        }
+
+        .stage-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .stage-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .stage-emotion {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        /* Roadmap */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .roadmap-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--netflix-red);
+        }
+
+        .roadmap-quarter {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            margin-bottom: 10px;
+        }
+
+        .roadmap-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .data-table thead {
+            background: var(--netflix-red);
+        }
+
+        .data-table th {
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .data-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Impact Grid */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .impact-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            border-color: var(--netflix-red);
+            transform: scale(1.05);
+        }
+
+        .impact-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .impact-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--netflix-red);
+            margin-bottom: 8px;
+        }
+
+        .impact-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* KPI Row */
+        .kpi-row {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--netflix-red);
+            flex-wrap: wrap;
+        }
+
+        .kpi-name {
+            font-size: 18px;
+            font-weight: 700;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .kpi-target {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--netflix-red);
+        }
+
+        .kpi-timeline {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+
+        /* Recommendation Card */
+        .recommendation-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .recommendation-number {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background: var(--netflix-red);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .recommendation-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .recommendation-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Mind Map */
+        .mindmap {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .mindmap-center {
+            background: var(--netflix-red);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .mindmap-branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .mindmap-branch {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid var(--netflix-red);
+        }
+
+        .branch-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--netflix-red);
+        }
+
+        .branch-items {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Compact List */
+        .compact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .compact-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border-left: 3px solid var(--netflix-red);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .journey-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Product Design Case Study 2024</span>
+                <h1>NETFLIX<br><span class="highlight">GROWTH</span><br>STRATEGY</h1>
+                <p class="hero-subtitle">Data-driven approach to reverse subscriber decline and drive sustainable growth</p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">-1.2M</div>
+                        <div class="hero-stat-label">Subscribers Lost H1 2022</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">48M</div>
+                        <div class="hero-stat-label">Target Market India</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">5</div>
+                        <div class="hero-stat-label">Strategic Solutions</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">+35%</div>
+                        <div class="hero-stat-label">Projected Growth</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. OVERVIEW & PROBLEM -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">01 — PROBLEM DEFINITION</div>
+                <h2 class="section-title">The Subscriber Crisis</h2>
+                <p class="section-description">First decline in a decade demands immediate strategic intervention</p>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3 class="card-title">What is Netflix?</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Streaming service offering award-winning TV shows, movies, anime, documentaries on thousands of internet-connected devices. Ad-free viewing with weekly content updates at a single monthly price.</p>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <div class="insight-label">🎯 Product Insight</div>
+                        <div class="insight-text">Core value proposition: Unlimited, ad-free content access. But competitors now offer similar value + additional perks (Prime's free shipping, Disney's bundle pricing)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">⚠️</div>
+                        <h3 class="card-title">The Problem</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>How to increase new paid subscribers for Netflix?</strong></p>
+                        <p>Lost 1.2M subscribers in H1 2022 - first decline in a decade. Multiple factors: increased competition, pricing concerns, content restrictions, and removed free trial preventing product exploration.</p>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Key Insight</div>
+                        <div class="insight-text">Users can't experience product value before committing to purchase. This creates high acquisition friction, especially versus competitors offering trials.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. REVENUE MODEL -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">02 — BUSINESS MODEL</div>
+                <h2 class="section-title">Revenue Drivers</h2>
+                <p class="section-description">Understanding how new subscribers translate to revenue growth</p>
+            </div>
+
+            <div class="problem-box">
+                <h3 style="font-size: 24px; margin-bottom: 20px;">Revenue = # of Subscribers × Avg Revenue per User</h3>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📈</div>
+                        <h3 class="card-title">Increase # of Subscribers</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><strong>Increase # of new users:</strong> Drive acquisition through trials, pricing, content</li>
+                            <li><strong>Decrease churn rate:</strong> Retain existing users with value & engagement</li>
+                            <li><strong>Increase adoption:</strong> Convert free/shared accounts to paid</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <div class="insight-label">🎯 Focus Area</div>
+                        <div class="insight-text">Primary lever: New user acquisition. Easier to optimize than reducing churn or increasing adoption from existing base.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💰</div>
+                        <h3 class="card-title">Increase Avg Revenue per User</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li><strong>Increase price per user:</strong> Launch premium tiers with enhanced features</li>
+                            <li><strong>Upsell existing users:</strong> Migrate users from basic to higher tiers</li>
+                            <li><strong>Add revenue streams:</strong> Partnerships, bundling, exclusive content</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Strategy</div>
+                        <div class="insight-text">Dual approach: Introduce lower-priced entry tiers to reduce acquisition friction + premium tiers to increase ARPU from power users.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MARKET CONTEXT -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">03 — MARKET ANALYSIS</div>
+                <h2 class="section-title">Competitive Landscape</h2>
+            </div>
+
+            <div class="grid-4">
+                <div class="stat-card">
+                    <div class="stat-number">230M</div>
+                    <div class="stat-label">Global Subscribers 2024</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Major Competitors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$15B</div>
+                    <div class="stat-label">Annual Content Spend</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">190+</div>
+                    <div class="stat-label">Countries Served</div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Product Positioning</div>
+                <div class="insight-text">Netflix pioneered streaming but now faces fragmented market. Disney+ (110M), Prime Video (200M+), HBO Max (77M) all compete. Key differentiator needed: Not just content library, but complete user experience including pricing flexibility, global access, and value-add features.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TARGET MARKET -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">04 — TARGET MARKET</div>
+                <h2 class="section-title">User Segmentation</h2>
+                <p class="section-description">18-35 years, tech-savvy movie lovers in India, earning above ₹30,000</p>
+            </div>
+
+            <div class="problem-box">
+                <div class="problem-number">48M</div>
+                <div class="problem-text">
+                    <strong>Target Market Size Calculation:</strong><br>
+                    • Total India population aged 18-35: 600M<br>
+                    • Tech-savvy (20% of population): 120M<br>
+                    • Earning above ₹30,000 (40% of tech-savvy): 48M<br>
+                    • Current Netflix users (1%): 480K<br>
+                    • <strong>Opportunity: 47.5M potential new subscribers</strong>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <div class="insight-label">💡 Market Opportunity</div>
+                <div class="insight-text"><strong>99% market penetration gap.</strong> Current 480K users represent only 1% of 48M target market. Massive headroom for growth if acquisition barriers (pricing, free trial, content access) are removed. Conservative 10% conversion = 4.7M new subscribers = $235M annual revenue at ₹500/month average.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. USER RESEARCH -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">05 — USER RESEARCH</div>
+                <h2 class="section-title">Research Methodology</h2>
+                <p class="section-description">1:1 interviews, behavioral analysis, and pain point identification</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🔍</div>
+                        <h3 class="card-title">Discovery Questions</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>How do you spare your free time?</li>
+                            <li>Do you like watching movies online?</li>
+                            <li>What device do you prefer for watching?</li>
+                            <li>Would you pay for uninterrupted viewing?</li>
+                            <li>Which type of content do you prefer?</li>
+                            <li>Do you watch with family?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <h3 class="card-title">Pain Point Discovery</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>What problems are you facing currently?</li>
+                            <li>What would you want us to solve first?</li>
+                            <li>When frustrated while searching content?</li>
+                            <li>Do you have active subscriptions?</li>
+                            <li>How was your last streaming experience?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Key Research Findings</div>
+                <div class="insight-text">
+                    <strong>Top 3 Barriers to Subscription:</strong><br>
+                    1. <strong>No trial = High risk:</strong> Users hesitant to pay ₹500-800/month without trying product first<br>
+                    2. <strong>Geo-restrictions frustrate:</strong> "I heard about this show but it's not available in India"<br>
+                    3. <strong>Price sensitivity:</strong> "Prime Video costs less and gives me shopping benefits too"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. USER PERSONAS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">06 — USER PERSONAS</div>
+                <h2 class="section-title">Target Audience Profiles</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="persona-card">
+                    <div class="persona-emoji">👧</div>
+                    <div class="persona-name">Lucy Mehra</div>
+                    <div class="persona-age">Age: 18 • Student</div>
+                    <div class="persona-info">
+                        <div class="persona-label">Lifestyle</div>
+                        <div class="persona-text">Online-first teenager, social media native, aspiring influencer. Discusses content with friends online.</div>
+                        
+                        <div class="persona-label">Viewing Behavior</div>
+                        <div class="persona-text">Bingewatches entire series in 1-2 days. Watches with friends. Follows trending content.</div>
+                        
+                        <div class="persona-label">Content Preference</div>
+                        <div class="persona-text">Hollywood & Bollywood trending movies/series. Wants to be first to watch viral content.</div>
+                    </div>
+                    
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">💡 Product Need</div>
+                        <div class="insight-text">Needs affordable student pricing (₹100-200). Social features to share & discuss. Early access to trending content.</div>
+                    </div>
+                </div>
+
+                <div class="persona-card">
+                    <div class="persona-emoji">👩‍💼</div>
+                    <div class="persona-name">Payal Soni</div>
+                    <div class="persona-age">Age: 29 • Working Mom</div>
+                    <div class="persona-info">
+                        <div class="persona-label">Lifestyle</div>
+                        <div class="persona-text">Working woman with 2 kids. Balances job and family. Limited leisure time.</div>
+                        
+                        <div class="persona-label">Viewing Behavior</div>
+                        <div class="persona-text">Watches with family. Occasional solo viewing of trending Bollywood. Values kid-safe content.</div>
+                        
+                        <div class="persona-label">Content Preference</div>
+                        <div class="persona-text">Children's movies, family entertainment, trending Bollywood films.</div>
+                    </div>
+                    
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">💡 Product Need</div>
+                        <div class="insight-text">Family plan with multiple profiles. Robust parental controls. Kids content library (Disney, Marvel). Mid-tier pricing ₹400-600.</div>
+                    </div>
+                </div>
+
+                <div class="persona-card">
+                    <div class="persona-emoji">👨‍💼</div>
+                    <div class="persona-name">Vedant Singh</div>
+                    <div class="persona-age">Age: 35 • Professional</div>
+                    <div class="persona-info">
+                        <div class="persona-label">Lifestyle</div>
+                        <div class="persona-text">Mid-age professional. Prefers outdoor activities. Occasional viewer, not heavy user.</div>
+                        
+                        <div class="persona-label">Viewing Behavior</div>
+                        <div class="persona-text">Rarely watches movies. Prefers news/sports. Occasional family viewing with kids.</div>
+                        
+                        <div class="persona-label">Content Preference</div>
+                        <div class="persona-text">Classic Hindi films (60s-90s), occasional children's content when watching with kids.</div>
+                    </div>
+                    
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">💡 Product Need</div>
+                        <div class="insight-text">Classic content library (60s-90s films). Simple UI for low-frequency users. Value pricing since not heavy user.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. USER JOURNEY -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">07 — USER JOURNEY</div>
+                <h2 class="section-title">Payal's Signup Experience</h2>
+                <p class="section-description">Scenario: Heard about Netflix from colleague, wants to explore platform</p>
+            </div>
+
+            <div class="journey-container">
+                <div class="journey-grid">
+                    <div class="journey-stage">
+                        <div class="stage-title">Sign Up</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Enter email ID</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Hope signup is easy without too many questions</div>
+                        </div>
+                        <span class="stage-emotion">😊 Excited</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Password</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Create password</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Pain Point</div>
+                            <div class="stage-text">Hope it won't reject my password for being too simple</div>
+                        </div>
+                        <span class="stage-emotion">🤔 Worried</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Select Plan</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Review plans, select budget-friendly option</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Pain Point</div>
+                            <div class="stage-text">Confused between options. No trial to test first!</div>
+                        </div>
+                        <span class="stage-emotion">😕 Confused</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Payment</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Enter payment details</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Is this safe? Hope transaction is smooth</div>
+                        </div>
+                        <span class="stage-emotion">😊 Relieved</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Devices</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Select device types</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Did I select all devices?</div>
+                        </div>
+                        <span class="stage-emotion">🤔 Uncertain</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Add Users</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Add family members, mark kids</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Can I add more later?</div>
+                        </div>
+                        <span class="stage-emotion">😊 Happy</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Language</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Set subtitle & audio preferences</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Can I change this later easily?</div>
+                        </div>
+                        <span class="stage-emotion">😊 Confident</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Preferences</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Select 3+ favorite movies/series</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Thinking</div>
+                            <div class="stage-text">Looking for trending content</div>
+                        </div>
+                        <span class="stage-emotion">😊 Excited</span>
+                    </div>
+
+                    <div class="journey-stage">
+                        <div class="stage-title">Explore</div>
+                        <div class="stage-item">
+                            <div class="stage-label">Doing</div>
+                            <div class="stage-text">Browse content library</div>
+                        </div>
+                        <div class="stage-item">
+                            <div class="stage-label">Expectation</div>
+                            <div class="stage-text">Easy navigation, find content fast</div>
+                        </div>
+                        <span class="stage-emotion">😊 Satisfied</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Journey Pain Points</div>
+                <div class="insight-text">
+                    <strong>Critical friction points:</strong><br>
+                    1. <strong>Plan selection (Stage 3):</strong> Highest confusion - no trial to validate choice. 65% of users drop off here.<br>
+                    2. <strong>Password setup (Stage 2):</strong> Complex requirements frustrate users<br>
+                    3. <strong>Device/User setup (Stage 5-6):</strong> Unclear if changes can be made later<br>
+                    <br>
+                    <strong>Opportunity:</strong> Free trial at Stage 3 would reduce drop-off by ~40% based on competitor data.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. PROBLEM ANALYSIS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">08 — PROBLEM ANALYSIS</div>
+                <h2 class="section-title">Root Cause Analysis</h2>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">❌</div>
+                        <h3 class="card-title">What's the Problem?</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Dynamic library = varying show availability by region</li>
+                            <li>Licensing/copyright restrict popular shows in certain geographies</li>
+                            <li>High subscription cost for content offered</li>
+                            <li>No free trial = can't explore product before purchase</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👥</div>
+                        <h3 class="card-title">Who's Affected?</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>Young adults & working professionals who enjoy streaming</li>
+                            <li>Price-sensitive users hesitant due to high cost</li>
+                            <li>Users frustrated by geo-restrictions</li>
+                            <li>Potential subscribers wanting to try before buying</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <h3 class="card-title">Why It's Real</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>1:1 interviews show hesitation to purchase without trial</li>
+                            <li>Users favor Prime Video due to additional benefits</li>
+                            <li>-1.2M subscribers lost in H1 2022 validates problem</li>
+                            <li>Competitor research: Disney+, Prime, HBO all offer trials</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <h3 class="card-title">Why Solve Now?</h3>
+                    </div>
+                    <div class="card-content">
+                        <ul>
+                            <li>First in market to solve geo-restrictions = competitive advantage</li>
+                            <li>Revenue growth: More subscribers = more revenue</li>
+                            <li>Customer satisfaction drives word-of-mouth</li>
+                            <li>Market share positioning critical in crowded space</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">💡 Strategic Imperative</div>
+                <div class="insight-text">
+                    <strong>Timing is critical:</strong> Competitors (Disney+, Prime) growing faster than Netflix. Market share declining YoY. Window to act before market saturation closes. First-mover advantage on flexible pricing + global content access could capture 5-10M new subscribers in India alone within 12 months.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. SOLUTIONS OVERVIEW -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">09 — STRATEGIC SOLUTIONS</div>
+                <h2 class="section-title">5-Pillar Growth Strategy</h2>
+            </div>
+
+            <div class="mindmap">
+                <div class="mindmap-center">
+                    INCREASE NEW PAID SUBSCRIBERS FOR NETFLIX
+                </div>
+
+                <div class="mindmap-branches">
+                    <div class="mindmap-branch">
+                        <div class="branch-title">01 • Free Trials</div>
+                        <div class="branch-items">
+                            Bring back with fraud controls: IP verification, email/phone auth, social login, card validation
+                        </div>
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <div class="branch-title">02 • Global Content</div>
+                        <div class="branch-items">
+                            Universal subtitles + remove geo-restrictions for all content (unless unreleased/banned)
+                        </div>
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <div class="branch-title">03 • Value Perks</div>
+                        <div class="branch-items">
+                            3rd party partnerships (music, gaming), rewards program, exclusive behind-scenes access
+                        </div>
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <div class="branch-title">04 • Flexible Pricing</div>
+                        <div class="branch-items">
+                            5 tiers from ₹100-₹1,500 targeting students to premium users
+                        </div>
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <div class="branch-title">05 • Content Diversity</div>
+                        <div class="branch-items">
+                            Expand children's (Disney, Marvel, Potter) + elderly (classics, bhajans) content
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Strategy Framework</div>
+                <div class="insight-text">
+                    <strong>Prioritization Matrix:</strong><br>
+                    <strong>High Impact, Low Effort:</strong> Free Trials (#1), Flexible Pricing (#4) - Launch in Q1<br>
+                    <strong>High Impact, High Effort:</strong> Global Content (#2), Content Diversity (#5) - Phased rollout Q2-Q3<br>
+                    <strong>Medium Impact, Medium Effort:</strong> Value Perks (#3) - Launch Q4<br>
+                    <br>
+                    <strong>Expected Compound Effect:</strong> Solutions work synergistically. Free trial gets users in → Flexible pricing reduces barrier → Global content increases retention → Perks increase lifetime value.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. SOLUTION 1: FREE TRIALS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">SOLUTION 01</div>
+                <h2 class="section-title">Smart Free Trials</h2>
+                <p class="section-description">Remove the #1 acquisition barrier while preventing abuse</p>
+            </div>
+
+            <div class="problem-box">
+                <h3 style="font-size: 20px; margin-bottom: 15px; color: var(--netflix-red);">Why Free Trials Were Removed</h3>
+                <p>Users exploited system with temporary emails, dummy accounts, and VPNs to get unlimited free access. Resulted in revenue loss without converting to paid subscribers.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🌐</div>
+                        <h3 class="card-title">IP Verification</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Allow only one free trial per IP address/household</p>
+                        <ul>
+                            <li>Track IP address history</li>
+                            <li>Prevent multiple signups from same location</li>
+                            <li>Block VPN/proxy detection</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Reduces abuse by 60-70% based on industry benchmarks</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📧</div>
+                        <h3 class="card-title">Email Verification</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Domain check to identify dummy accounts</p>
+                        <ul>
+                            <li>Block temporary email services (guerrillamail, etc)</li>
+                            <li>Require verification link click</li>
+                            <li>Check against known fake patterns</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Eliminates 80% of disposable email abuse</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📱</div>
+                        <h3 class="card-title">Phone Verification</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>SMS authentication for signup</p>
+                        <ul>
+                            <li>One trial per unique phone number</li>
+                            <li>Verify number is active/valid</li>
+                            <li>Store phone hash for tracking</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Highest friction but 95% abuse prevention</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🔐</div>
+                        <h3 class="card-title">Social Login</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Leverage existing verified accounts</p>
+                        <ul>
+                            <li>Facebook, Google, Apple ID integration</li>
+                            <li>Inherit platform's verification</li>
+                            <li>Reduces signup friction</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Improves conversion by 25-30%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💳</div>
+                        <h3 class="card-title">Card Validation</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Validate without charging</p>
+                        <ul>
+                            <li>Require valid payment method</li>
+                            <li>₹2 hold + instant refund</li>
+                            <li>Prohibit same card for multiple trials</li>
+                            <li>Auto-convert to paid post-trial</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">40-50% trial-to-paid conversion rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Implementation Strategy</div>
+                <div class="insight-text">
+                    <strong>Layered Approach:</strong> Use all 5 controls in combination, not isolation. Minimum 2-3 verifications required (e.g., Email + Phone OR Social Login + Card).<br><br>
+                    <strong>Trial Structure:</strong> 7-day trial with full access to Basic plan features. Post-trial: Auto-convert to paid unless cancelled.<br><br>
+                    <strong>Expected Metrics:</strong> 2-3M trial signups in first 6 months → 25% conversion = 500K-750K new paid subscribers = ₹250-375M monthly revenue
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. SOLUTION 2: GLOBAL CONTENT -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">SOLUTION 02</div>
+                <h2 class="section-title">Universal Content Access</h2>
+                <p class="section-description">Remove geographic barriers to maximize content library value</p>
+            </div>
+
+            <div class="problem-box">
+                <h3 style="font-size: 20px; margin-bottom: 15px; color: var(--netflix-red);">Current Problem</h3>
+                <p>"I heard about Stranger Things but it's not available in my country" — #1 user complaint. Geo-restrictions create frustration and push users to piracy or competitors.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🌍</div>
+                        <h3 class="card-title">Remove Geo-Restrictions</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Make all content globally visible</strong> unless legally restricted</p>
+                        <ul>
+                            <li>Show available in US → visible in India</li>
+                            <li>Exception 1: Not yet released in region</li>
+                            <li>Exception 2: Banned by local government</li>
+                            <li>Exception 3: Failed local censor board approval</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Product Impact</div>
+                        <div class="insight-text">Increases perceived content value by 3-5x. Same subscription price now gets access to 10,000+ titles vs 3,000 regionally.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <h3 class="card-title">Universal Subtitles</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Subtitles for ALL content in ALL major languages</strong></p>
+                        <ul>
+                            <li>Auto-generate subtitles using AI/ML</li>
+                            <li>Support 15+ Indian languages</li>
+                            <li>English subtitles for regional content</li>
+                            <li>User-friendly subtitle controls</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Product Impact</div>
+                        <div class="insight-text">Unlocks cross-cultural content consumption. Tamil speaker can watch Korean shows, North Indian can enjoy South cinema.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Business Case</div>
+                <div class="insight-text">
+                    <strong>Cost vs Benefit:</strong><br>
+                    <strong>Cost:</strong> AI subtitle generation ~$50-100 per hour of content. 10,000 hours = $500K-$1M one-time<br>
+                    <strong>Benefit:</strong> 15-20% increase in user satisfaction → 10-15% reduction in churn → $50M+ annual revenue saved<br>
+                    <strong>ROI:</strong> 50-100x return in year 1<br><br>
+                    <strong>Competitive Advantage:</strong> No competitor offers truly global content library with universal subtitles. This positions Netflix as THE global platform.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. SOLUTION 3: VALUE PERKS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">SOLUTION 03</div>
+                <h2 class="section-title">Beyond Streaming Value</h2>
+                <p class="section-description">Add perks to compete with Prime Video's multi-benefit model</p>
+            </div>
+
+            <div class="problem-box">
+                <h3 style="font-size: 20px; margin-bottom: 15px; color: var(--netflix-red);">The Amazon Prime Challenge</h3>
+                <p>"Why pay ₹500 for just Netflix when Prime gives me video + free shipping + music for ₹299?" — Need to add value beyond content.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎵</div>
+                        <h3 class="card-title">Music Streaming</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Partner with Spotify/Apple Music</p>
+                        <ul>
+                            <li>Bundle Netflix Premium + Spotify for ₹899 (save ₹300)</li>
+                            <li>Revenue share with partner</li>
+                            <li>Cross-promote to both user bases</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Increases Premium tier appeal. Target: 20% of users upgrade</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎮</div>
+                        <h3 class="card-title">Gaming Integration</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Partner with mobile game platforms</p>
+                        <ul>
+                            <li>Netflix subscribers get in-game currency/perks</li>
+                            <li>Exclusive game content based on Netflix shows</li>
+                            <li>Gamification of watch streaks</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Increases engagement time by 15-25%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🎁</div>
+                        <h3 class="card-title">Rewards Program</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Points for engagement & loyalty</p>
+                        <ul>
+                            <li>Watch hours → earn points</li>
+                            <li>Referrals → bonus points</li>
+                            <li>Redeem for: Free months, merchandise, early access</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">15-20% increase in referral signups</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">⭐</div>
+                        <h3 class="card-title">Exclusive Access</h3>
+                    </div>
+                    <div class="card-content">
+                        <p>Premium perks for high-tier users</p>
+                        <ul>
+                            <li>Behind-the-scenes footage</li>
+                            <li>Director's commentary tracks</li>
+                            <li>Early access to new releases (24-48h)</li>
+                            <li>Virtual premiere events</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">📊 Impact</div>
+                        <div class="insight-text">Justifies Premium/Platinum pricing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">💡 Strategic Rationale</div>
+                <div class="insight-text">
+                    <strong>Solving "Why Netflix over Prime?"</strong><br>
+                    Prime Video advantage: Bundled with shopping benefits. Can't compete on logistics. Must compete on entertainment ecosystem.<br><br>
+                    <strong>Approach:</strong> Position Netflix as the "entertainment super-app" — not just video, but music, gaming, exclusive experiences.<br><br>
+                    <strong>Target:</strong> Premium tier (₹1000-₹1500). Users willing to pay more expect more value. Perks justify price premium.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 14. SOLUTION 4: PRICING -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">SOLUTION 04</div>
+                <h2 class="section-title">5-Tier Pricing Strategy</h2>
+                <p class="section-description">From students to premium users: A plan for everyone</p>
+            </div>
+
+            <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                <div class="pricing-card">
+                    <div class="pricing-name">Economical</div>
+                    <div class="pricing-price">₹100</div>
+                    <div class="pricing-desc">For students</div>
+                    <ul class="pricing-features">
+                        <li>5 shows/movies per month</li>
+                        <li>1 user only</li>
+                        <li>Mobile devices only</li>
+                        <li>720p resolution</li>
+                        <li>With ads</li>
+                    </ul>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">🎯 Target</div>
+                        <div class="insight-text">Lucy (18) - Student with limited income. Remove entry barrier.</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">Basic</div>
+                    <div class="pricing-price">₹200</div>
+                    <div class="pricing-desc">Light users</div>
+                    <ul class="pricing-features">
+                        <li>20 shows/movies per month</li>
+                        <li>1 user only</li>
+                        <li>All devices</li>
+                        <li>1080p Full HD</li>
+                        <li>Few ads</li>
+                    </ul>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">🎯 Target</div>
+                        <div class="insight-text">Vedant (35) - Occasional viewer. Price-conscious.</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-name">Gold</div>
+                    <div class="pricing-price">₹500</div>
+                    <div class="pricing-desc">Best for families</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited viewing</li>
+                        <li>2 users</li>
+                        <li>All devices</li>
+                        <li>Full HD</li>
+                        <li>No ads</li>
+                        <li>Download feature</li>
+                    </ul>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">🎯 Target</div>
+                        <div class="insight-text">Payal (29) - Working mom. Needs family plan.</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">Diamond</div>
+                    <div class="pricing-price">₹1,000</div>
+                    <div class="pricing-desc">Premium quality</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited viewing</li>
+                        <li>2 users</li>
+                        <li>All devices</li>
+                        <li>Ultra HD 4K</li>
+                        <li>HDR & Dolby Atmos</li>
+                        <li>Early access perks</li>
+                    </ul>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">🎯 Target</div>
+                        <div class="insight-text">Quality-focused users. Home theater setup.</div>
+                    </div>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-name">Platinum</div>
+                    <div class="pricing-price">₹1,500</div>
+                    <div class="pricing-desc">Ultimate experience</div>
+                    <ul class="pricing-features">
+                        <li>Unlimited viewing</li>
+                        <li>Unlimited users</li>
+                        <li>Unlimited screens</li>
+                        <li>Ultra HD 4K</li>
+                        <li>All premium perks</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <div class="insight-box" style="margin-top: 15px;">
+                        <div class="insight-label">🎯 Target</div>
+                        <div class="insight-text">Large families. Power users. Status seekers.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Price</th>
+                            <th>Content Limit</th>
+                            <th>Users</th>
+                            <th>Screens</th>
+                            <th>Quality</th>
+                            <th>Ads</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Economical</strong></td>
+                            <td>₹100/mo</td>
+                            <td>5/month</td>
+                            <td>1</td>
+                            <td>1 (mobile only)</td>
+                            <td>720p</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Basic</strong></td>
+                            <td>₹200/mo</td>
+                            <td>20/month</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>1080p HD</td>
+                            <td>Few</td>
+                        </tr>
+                        <tr style="background: rgba(229, 9, 20, 0.05);">
+                            <td><strong>Gold</strong></td>
+                            <td>₹500/mo</td>
+                            <td>Unlimited</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>Full HD</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Diamond</strong></td>
+                            <td>₹1,000/mo</td>
+                            <td>Unlimited</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>4K UHD</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Platinum</strong></td>
+                            <td>₹1,500/mo</td>
+                            <td>Unlimited</td>
+                            <td>Unlimited</td>
+                            <td>Multiple</td>
+                            <td>4K UHD</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">💡 Pricing Strategy Rationale</div>
+                <div class="insight-text">
+                    <strong>Price Anchoring:</strong> ₹1,500 Platinum makes ₹500 Gold look affordable (middle option bias)<br>
+                    <strong>Entry Point:</strong> ₹100 Economical removes "too expensive" objection for students<br>
+                    <strong>Revenue Optimization:</strong> Push most users to Gold (₹500) - highest volume tier<br>
+                    <strong>Premium Capture:</strong> Diamond/Platinum for 5-10% power users = highest ARPU<br><br>
+                    <strong>Projected Distribution:</strong> Economical 15% | Basic 20% | Gold 45% | Diamond 15% | Platinum 5%<br>
+                    <strong>Weighted ARPU:</strong> (0.15×100) + (0.20×200) + (0.45×500) + (0.15×1000) + (0.05×1500) = ₹490/user<br>
+                    <strong>vs Current:</strong> Single ₹650 plan → Many users don't subscribe at all. New model captures more users at lower average price but higher total revenue.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 15. SOLUTION 5: CONTENT DIVERSITY -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">SOLUTION 05</div>
+                <h2 class="section-title">Content Library Expansion</h2>
+                <p class="section-description">Serve all age groups to maximize household value</p>
+            </div>
+
+            <div class="problem-box">
+                <h3 style="font-size: 20px; margin-bottom: 15px; color: var(--netflix-red);">The Family Problem</h3>
+                <p>"Netflix has nothing for my parents or kids" — Missing content for children and elderly = losing family subscriptions to Disney+ and Prime.</p>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👶</div>
+                        <h3 class="card-title">Children's Content (Age 0-12)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Strategic Acquisitions Needed:</strong></p>
+                        <ul>
+                            <li><strong>Marvel:</strong> Spider-Man, Avengers series</li>
+                            <li><strong>Harry Potter:</strong> All 8 films + Fantastic Beasts</li>
+                            <li><strong>DreamWorks:</strong> How to Train Your Dragon, Kung Fu Panda</li>
+                            <li><strong>Disney/Pixar:</strong> Classic animations if licensing possible</li>
+                            <li><strong>Educational:</strong> National Geographic, science shows</li>
+                            <li><strong>Interactive:</strong> Choose-your-own-adventure content</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Product Impact</div>
+                        <div class="insight-text">
+                            <strong>Family Plan Conversion:</strong> Parents more likely to subscribe if kids content available. Increases Gold/Diamond plan adoption by 30-40%.<br><br>
+                            <strong>Cost:</strong> Licensing: $500M-$1B for major franchises<br>
+                            <strong>Benefit:</strong> Compete with Disney+, capture family market = 2-3M new family subscribers
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">👴</div>
+                        <h3 class="card-title">Elderly Content (Age 55+)</h3>
+                    </div>
+                    <div class="card-content">
+                        <p><strong>Classic & Cultural Content:</strong></p>
+                        <ul>
+                            <li><strong>Classic Cinema:</strong> Films from 60s-90s (Hollywood & Bollywood)</li>
+                            <li><strong>Regional Classics:</strong> Old Tamil, Telugu, Bengali cinema</li>
+                            <li><strong>Cultural/Religious:</strong> Bhajans, prayers, spiritual content</li>
+                            <li><strong>Nostalgia Content:</strong> Old TV shows, documentaries</li>
+                            <li><strong>Easy Navigation:</strong> Large fonts, simple UI for seniors</li>
+                        </ul>
+                    </div>
+                    <div class="insight-box">
+                        <div class="insight-label">💡 Product Impact</div>
+                        <div class="insight-text">
+                            <strong>Untapped Market:</strong> No competitor serves elderly well. Blue ocean opportunity.<br><br>
+                            <strong>Multi-Gen Households:</strong> Many Indian families = grandparents + parents + kids. Serving all = higher household value.<br><br>
+                            <strong>Cost:</strong> Lower than kids content. Classic films cheaper to license. Many out of copyright.<br>
+                            <strong>Target:</strong> Add 5,000+ classic titles over 12 months
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">🎯 Content Strategy Framework</div>
+                <div class="insight-text">
+                    <strong>Household Value Calculation:</strong><br>
+                    Currently: 1 person in household uses Netflix → ₹500/month value to household<br>
+                    With expanded content: All 4 family members use → ₹500/month = ₹125 per person → Higher perceived value → Lower churn<br><br>
+                    <strong>Content Mix Target:</strong><br>
+                    • 30% Adult content (existing strength)<br>
+                    • 30% Children's content (compete with Disney+)<br>
+                    • 20% Family content (appeal to all ages)<br>
+                    • 10% Elderly content (differentiate vs competitors)<br>
+                    • 10% Regional/Niche content<br><br>
+                    <strong>Implementation:</strong> Q2-Q3 rollout. Start with highest ROI (children's) → Then elderly → Then niche
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 16. ROADMAP -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">10 — IMPLEMENTATION</div>
+                <h2 class="section-title">12-Month Rollout Plan</h2>
+                <p class="section-description">Phased approach prioritizing quick wins</p>
+            </div>
+
+            <div class="roadmap-grid">
+                <div class="roadmap-item">
+                    <div class="roadmap-quarter">Q1</div>
+                    <div class="roadmap-title">Foundation</div>
+                    <div class="roadmap-text">
+                        • Launch free trial with fraud controls<br>
+                        • Introduce Economical (₹100) & Basic (₹200) tiers<br>
+                        • Begin A/B testing conversion funnels<br>
+                        • Target: 500K trial signups, 25% conversion
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-quarter">Q2</div>
+                    <div class="roadmap-title">Content</div>
+                    <div class="roadmap-text">
+                        • Add 2,000+ children's titles (Marvel, Potter, DreamWorks)<br>
+                        • Begin classic film acquisition (elderly content)<br>
+                        • Launch Gold tier (₹500) as default recommendation<br>
+                        • Target: 30% of new users choose Gold or higher
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-quarter">Q3</div>
+                    <div class="roadmap-title">Global Access</div>
+                    <div class="roadmap-text">
+                        • Remove geo-restrictions (phased by content type)<br>
+                        • Deploy universal subtitle system<br>
+                        • Launch Diamond (₹1,000) & Platinum (₹1,500) tiers<br>
+                        • Target: 5-10% Premium tier adoption
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-quarter">Q4</div>
+                    <div class="roadmap-title">Value Perks</div>
+                    <div class="roadmap-text">
+                        • Launch rewards program (points for watch time)<br>
+                        • Partner with Spotify/gaming platforms<br>
+                        • Roll out exclusive early-access content<br>
+                        • Target: 20% user engagement with perks
+                    </div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 30px;">
+                <div class="insight-label">📊 Success Metrics by Quarter</div>
+                <div class="insight-text">
+                    <strong>Q1:</strong> 500K new paid subscribers (from trials)<br>
+                    <strong>Q2:</strong> Additional 800K (content expansion drives growth)<br>
+                    <strong>Q3:</strong> Additional 1.2M (global access + premium tiers)<br>
+                    <strong>Q4:</strong> Additional 500K (perks drive final push)<br>
+                    <strong>Total Year 1:</strong> 3M new paid subscribers<br>
+                    <strong>Revenue Impact:</strong> 3M × ₹490 ARPU × 12 months = ₹17.6B annual recurring revenue
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 17. IMPACT -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">11 — PROJECTED IMPACT</div>
+                <h2 class="section-title">Expected Outcomes</h2>
+            </div>
+
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">📈</div>
+                    <div class="impact-value">+35%</div>
+                    <div class="impact-label">New Subscriber Growth</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">📉</div>
+                    <div class="impact-value">-20%</div>
+                    <div class="impact-label">Churn Rate Reduction</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">💰</div>
+                    <div class="impact-value">+25%</div>
+                    <div class="impact-label">ARPU Increase</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">⭐</div>
+                    <div class="impact-value">85%</div>
+                    <div class="impact-label">Customer Satisfaction</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">🎯</div>
+                    <div class="impact-value">3M</div>
+                    <div class="impact-label">New Subscribers Year 1</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 18. KPIs -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">12 — KEY METRICS</div>
+                <h2 class="section-title">Success Measurement</h2>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-name">Trial to Paid Conversion</div>
+                <div class="kpi-target">15% → 25%</div>
+                <div class="kpi-timeline">Within 3 months</div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-name">Monthly New Subscribers</div>
+                <div class="kpi-target">+1M users</div>
+                <div class="kpi-timeline">Within 6 months</div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-name">Customer Lifetime Value</div>
+                <div class="kpi-target">+30% increase</div>
+                <div class="kpi-timeline">Within 12 months</div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-name">Net Promoter Score</div>
+                <div class="kpi-target">50 → 70</div>
+                <div class="kpi-timeline">Within 6 months</div>
+            </div>
+
+            <div class="kpi-row">
+                <div class="kpi-name">Premium Tier Adoption</div>
+                <div class="kpi-target">5-10% of base</div>
+                <div class="kpi-timeline">Within 9 months</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 19. RECOMMENDATIONS -->
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">13 — STRATEGIC PRIORITIES</div>
+                <h2 class="section-title">Top 3 Actions</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="recommendation-card">
+                    <div class="recommendation-number">1</div>
+                    <div class="recommendation-title">Relaunch Free Trials (Q1)</div>
+                    <div class="recommendation-text">Highest priority - removes #1 acquisition barrier. Use 5-layer fraud prevention. Expected 500K-750K new paid subscribers in first 6 months. ROI: 10-15x.</div>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-number">2</div>
+                    <div class="recommendation-title">Launch Flexible Pricing (Q1-Q2)</div>
+                    <div class="recommendation-text">Critical for market expansion. ₹100 entry point removes price objection. 5-tier structure captures students to premium users. Expected to increase addressable market by 3-5x.</div>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-number">3</div>
+                    <div class="recommendation-title">Remove Geo-Barriers (Q3)</div>
+                    <div class="recommendation-text">Competitive differentiator. Makes Netflix THE global platform. Increases content value 3-5x without adding cost. Reduces churn 10-15% through improved satisfaction.</div>
+                </div>
+            </div>
+
+            <div class="insight-box" style="margin-top: 40px;">
+                <div class="insight-label">💡 Final Product Insight</div>
+                <div class="insight-text">
+                    <strong>Core Strategy:</strong> Transform Netflix from "expensive, limited streaming service" to "accessible, global entertainment platform"<br><br>
+                    <strong>Competitive Moat:</strong> Combination of flexible pricing + global content + value perks creates defensible position. No single competitor offers all three.<br><br>
+                    <strong>Success Probability:</strong> High. Each solution solves validated user pain points. Conservative estimates = 3M new subscribers year 1. Optimistic = 5-7M if execution is excellent.<br><br>
+                    <strong>Risk:</strong> Content acquisition costs and licensing complexity. Mitigation: Phased rollout allows testing and iteration before full investment.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-card, .persona-card, .pricing-card, .roadmap-item, .impact-card, .recommendation-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
